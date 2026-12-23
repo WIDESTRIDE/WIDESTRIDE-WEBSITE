@@ -1,0 +1,55 @@
+/* =========================================================
+   WIDESTRIDE BRAND
+   Every page loads this file: the website, the account form
+   and the admin portal. Change a colour or the font here and
+   it changes everywhere.
+   ========================================================= */
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url('../fonts/poppins-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url('../fonts/poppins-naira-400.woff2') format('woff2');unicode-range:U+20A6}
+@font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url('../fonts/poppins-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;font-display:swap;src:url('../fonts/poppins-naira-500.woff2') format('woff2');unicode-range:U+20A6}
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url('../fonts/poppins-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url('../fonts/poppins-naira-600.woff2') format('woff2');unicode-range:U+20A6}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url('../fonts/poppins-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url('../fonts/poppins-naira-700.woff2') format('woff2');unicode-range:U+20A6}
+
+:root{
+  /* logo colours */
+  --brand:#0CD697;        /* logo green: buttons, bands, marks */
+  --brand-deep:#07845E;   /* logo green darkened, for text and links */
+  --brand-tint:#E7FBF4; --brand-soft:#C2F5E5;
+  --ink:#0B1F1A; --ink-2:#23332F; --muted:#55675F; --faint:#6E807A;
+  --line:#DCE7E3; --bg:#F3F7F5; --card:#FFFFFF;
+  --err:#C5342A; --err-tint:#FDECEA; --warn:#8A5A00; --warn-tint:#FFF4D6;
+  --blue:#1D4ED8; --blue-tint:#E3EDFF; --purple:#6B21A8; --purple-tint:#F1E8FF;
+  --radius:14px; --shadow:0 1px 2px rgba(11,31,26,.05);
+  /* one typeface everywhere, matched to the logo */
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sans:var(--font); --serif:var(--font);
+}
+body{font-family:var(--font)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+/* ---------- header (all public pages) ---------- */
+.ws-head{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);font-size:15px}
+.ws-head-in{max-width:1240px;margin:0 auto;padding:0 28px;height:84px;display:flex;align-items:center;gap:32px}
+.ws-logo{display:block;flex:none;line-height:0}
+.ws-logo img{height:56px;width:auto;display:block}
+.ws-nav{display:flex;align-items:center;gap:30px;margin-left:auto}
+.ws-nav a{color:var(--ink-2);text-decoration:none;font-weight:500;padding:8px 0;border-bottom:2px solid transparent}
+.ws-nav a:hover{color:var(--brand-deep)}
+.ws-nav a[aria-current]{border-color:var(--brand);color:var(--ink)}
+.ws-nav a.ws-cta{background:var(--brand);color:var(--ink);font-weight:600;padding:12px 22px;border:0;border-radius:10px}
+.ws-nav a.ws-cta:hover{background:#0BC78C}
+.ws-back{margin-left:auto;color:var(--ink-2);font-weight:500;text-decoration:none}
+.ws-back:hover{color:var(--brand-deep);text-decoration:underline}
+.ws-menu{display:none;margin-left:auto;height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:600 15px var(--font);cursor:pointer}
+@media (max-width:920px){
+  .ws-head-in{height:72px;padding:0 20px}.ws-logo img{height:48px}
+  .ws-menu{display:block}
+  .ws-nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px}
+  .ws-nav.open{display:flex}
+  .ws-nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .ws-nav a[aria-current]{border-color:var(--brand)}
+  .ws-nav a.ws-cta{margin-top:16px;text-align:center}
+}
